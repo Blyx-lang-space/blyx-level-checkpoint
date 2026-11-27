@@ -2,7 +2,7 @@
   "name": "blyx-level-checkpoint",
   "displayName": "Level Checkpoint for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Track forward game progress while allowing respawns only at a previously committed checkpoint.",
   "license": "MIT",
   "engines": {

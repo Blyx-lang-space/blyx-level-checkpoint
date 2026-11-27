@@ -2,7 +2,9 @@
 
 Track forward game progress while allowing respawns only at a previously committed checkpoint.
 
-Interactive software, games and device clients · framework · 0.1.1
+Interactive software, games and device clients · framework · 0.1.2
+
+Framework bird: Horned screamer.
 
 ## Drive the workflow
 
@@ -31,10 +33,10 @@ blyxc native-run main.blyx -- spawn 0 checkpoint 5 death 0 loaded 5 victory 9
 ## Try the published project
 
 ```sh
-nest demo level_checkpoint@0.1.1
+nest demo level_checkpoint@0.1.2
 blyxc native-run level_checkpoint-demo/main.blyx
 ```
 
-Install with `nest add level_checkpoint@0.1.1` and import `vendor::level_checkpoint::level_checkpoint`.
+Install with `nest add level_checkpoint@0.1.2` and import `vendor::level_checkpoint::level_checkpoint`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)

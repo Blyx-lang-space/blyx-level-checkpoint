@@ -1,10 +1,12 @@
 # Level Checkpoint
 
-![Package logo](vendor/level_checkpoint/assets/logo.png)
+![Horned screamer](vendor/level_checkpoint/assets/logo.png)
 
 Track forward game progress while allowing respawns only at a previously committed checkpoint.
 
-Interactive software, games and device clients · framework · 0.1.1
+Interactive software, games and device clients · framework · 0.1.2
+
+Framework bird: Horned screamer.
 
 ## Drive the workflow
 
@@ -37,10 +39,10 @@ Run `blyxc native-run main.blyx` to reproduce `expected.txt`. Run `blyxc native-
 ## Try the published project
 
 ```sh
-nest demo level_checkpoint@0.1.1
+nest demo level_checkpoint@0.1.2
 blyxc native-run level_checkpoint-demo/main.blyx
 ```
 
-Install with `nest add level_checkpoint@0.1.1` and import `vendor::level_checkpoint::level_checkpoint`.
+Install with `nest add level_checkpoint@0.1.2` and import `vendor::level_checkpoint::level_checkpoint`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
