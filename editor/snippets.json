@@ -1,0 +1,27 @@
+{
+  "level_checkpoint_start": {
+    "prefix": "level_checkpoint_start",
+    "body": "level_checkpoint_start()",
+    "description": "Level Checkpoint \u00b7 Track forward game progress while allowing respawns only at a previously committed checkpoint."
+  },
+  "level_checkpoint_step": {
+    "prefix": "level_checkpoint_step",
+    "body": "level_checkpoint_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Level Checkpoint \u00b7 Track forward game progress while allowing respawns only at a previously committed checkpoint."
+  },
+  "level_checkpoint_command": {
+    "prefix": "level_checkpoint_command",
+    "body": "level_checkpoint_command(${1:snapshot})",
+    "description": "Level Checkpoint \u00b7 Track forward game progress while allowing respawns only at a previously committed checkpoint."
+  },
+  "level_checkpoint_replay": {
+    "prefix": "level_checkpoint_replay",
+    "body": "level_checkpoint_replay(${1:events}, ${2:values})",
+    "description": "Level Checkpoint \u00b7 Track forward game progress while allowing respawns only at a previously committed checkpoint."
+  },
+  "Import level_checkpoint": {
+    "prefix": "use_level_checkpoint",
+    "body": "use vendor::level_checkpoint::level_checkpoint;",
+    "description": "Import the installed Level Checkpoint module"
+  }
+}

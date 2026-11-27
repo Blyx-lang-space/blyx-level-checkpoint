@@ -1,0 +1,6 @@
+set_checkpoint
+save_checkpoint
+reload_checkpoint
+reject
+resume_player
+finish_level
