@@ -1,0 +1,60 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use level_checkpoint;
+
+pub fn level_checkpoint_verify_install() -> i64 {
+    let mut state = level_checkpoint_start();
+    state = level_checkpoint_step(state, "spawn", 0.0);
+    if (level_checkpoint_command(state)) != "set_checkpoint" { return 1; }
+    state = level_checkpoint_step(state, "checkpoint", 5.0);
+    if (level_checkpoint_command(state)) != "save_checkpoint" { return 2; }
+    state = level_checkpoint_step(state, "death", 0.0);
+    if (level_checkpoint_command(state)) != "reload_checkpoint" { return 3; }
+    state = level_checkpoint_step(state, "loaded", 4.0);
+    if (level_checkpoint_command(state)) != "reject" { return 4; }
+    state = level_checkpoint_step(state, "loaded", 5.0);
+    if (level_checkpoint_command(state)) != "resume_player" { return 5; }
+    state = level_checkpoint_step(state, "victory", 9.0);
+    if (level_checkpoint_command(state)) != "finish_level" { return 6; }
+    if (len(level_checkpoint_step([], "bad", 0.0))) != 0 { return 7; }
+    if (level_checkpoint_command(level_checkpoint_step(level_checkpoint_start(), "unrecognized", 0.0))) != "reject" { return 8; }
+    if (len(level_checkpoint_replay(args_new(), [1]))) != 0 { return 9; }
+    let mut events = args_new();
+    events = args_push(events, "spawn");
+    events = args_push(events, "checkpoint");
+    events = args_push(events, "death");
+    events = args_push(events, "loaded");
+    events = args_push(events, "victory");
+    if (level_checkpoint_command(level_checkpoint_replay(events, [0, 5, 0, 5, 9]))) != "finish_level" { return 10; }
+    let branch_0 = level_checkpoint_step([0, 0, 0], "spawn", 0.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 0.0 && level_checkpoint_command(branch_0) == "set_checkpoint") != true { return 11; }
+    let branch_1 = level_checkpoint_step([1, 0, 0], "checkpoint", 1.0);
+    if (at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && level_checkpoint_command(branch_1) == "save_checkpoint") != true { return 12; }
+    let branch_2 = level_checkpoint_step([1, 0, 0], "death", 0.0);
+    if (at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && level_checkpoint_command(branch_2) == "reload_checkpoint") != true { return 13; }
+    let branch_3 = level_checkpoint_step([2, 0, 0], "loaded", 0.0);
+    if (at(branch_3, 0) == 1.0 && at(branch_3, 1) == 0.0 && level_checkpoint_command(branch_3) == "resume_player") != true { return 14; }
+    let branch_4 = level_checkpoint_step([1, 0, 0], "victory", 0.0);
+    if (at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && level_checkpoint_command(branch_4) == "finish_level") != true { return 15; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn level_checkpoint_check_name(code: i64) -> str {
+    if code == 1 { return "spawn 0.0: set_checkpoint"; }
+    if code == 2 { return "checkpoint 5.0: save_checkpoint"; }
+    if code == 3 { return "death 0.0: reload_checkpoint"; }
+    if code == 4 { return "loaded 4.0: reject"; }
+    if code == 5 { return "loaded 5.0: resume_player"; }
+    if code == 6 { return "victory 9.0: finish_level"; }
+    if code == 7 { return "len(level_checkpoint_step([], \"bad\", 0.0))"; }
+    if code == 8 { return "level_checkpoint_command(level_checkpoint_step(level_checkpoint_start(), \"unrecognized\", 0.0))"; }
+    if code == 9 { return "len(level_checkpoint_replay(args_new(), [1]))"; }
+    if code == 10 { return "level_checkpoint_command(level_checkpoint_replay(events, [0, 5, 0, 5, 9]))"; }
+    if code == 11 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 0.0 && level_checkpoint_command(branch_0) == \"set_checkpoint\""; }
+    if code == 12 { return "at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && level_checkpoint_command(branch_1) == \"save_checkpoint\""; }
+    if code == 13 { return "at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && level_checkpoint_command(branch_2) == \"reload_checkpoint\""; }
+    if code == 14 { return "at(branch_3, 0) == 1.0 && at(branch_3, 1) == 0.0 && level_checkpoint_command(branch_3) == \"resume_player\""; }
+    if code == 15 { return "at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && level_checkpoint_command(branch_4) == \"finish_level\""; }
+    ""
+}
